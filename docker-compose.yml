@@ -1,0 +1,96 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: sofka-mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: sofka_bank
+      MYSQL_USER: sofka
+      MYSQL_PASSWORD: sofka123
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./ddl.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./dql.sql:/docker-entrypoint-initdb.d/02-data.sql
+    networks:
+      - sofka-network
+    healthcheck:
+      test: [ "CMD", "mysqladmin", "ping", "-h", "localhost" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  rabbitmq:
+    image: rabbitmq:3.12-management
+    container_name: sofka-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    volumes:
+      - rabbitmq_data:/var/lib/rabbitmq
+    networks:
+      - sofka-network
+    healthcheck:
+      test: [ "CMD", "rabbitmq-diagnostics", "check_running" ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  customer-service:
+    build:
+      context: ./customer
+      dockerfile: Dockerfile
+    container_name: sofka-customer-service
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/sofka_bank
+      SPRING_DATASOURCE_USERNAME: sofka
+      SPRING_DATASOURCE_PASSWORD: sofka123
+      SPRING_RABBITMQ_HOST: rabbitmq
+    ports:
+      - "8081:8081"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+    networks:
+      - sofka-network
+
+  account-service:
+    build:
+      context: ./account
+      dockerfile: Dockerfile
+    container_name: sofka-account-service
+    environment:
+      SPRING_PROFILES_ACTIVE: docker
+      SPRING_DATASOURCE_URL: jdbc:mysql://mysql:3306/sofka_bank
+      SPRING_DATASOURCE_USERNAME: sofka
+      SPRING_DATASOURCE_PASSWORD: sofka123
+      SPRING_RABBITMQ_HOST: rabbitmq
+      CUSTOMER_SERVICE_URL: http://customer-service:8081
+    ports:
+      - "8082:8082"
+    depends_on:
+      mysql:
+        condition: service_healthy
+      rabbitmq:
+        condition: service_healthy
+      customer-service:
+        condition: service_started
+    networks:
+      - sofka-network
+
+networks:
+  sofka-network:
+    driver: bridge
+
+volumes:
+  mysql_data:
+  rabbitmq_data:
