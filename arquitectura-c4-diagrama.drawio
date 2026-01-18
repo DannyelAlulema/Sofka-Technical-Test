@@ -1,0 +1,87 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/27.0.9 Chrome/134.0.6998.205 Electron/35.4.0 Safari/537.36" version="27.0.9" pages="2">
+  <diagram name="C4-Contexto" id="context">
+    <mxGraphModel dx="1426" dy="849" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Sistema Bancario Sofka - Diagrama de Contexto C4" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=24;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="660" y="40" width="600" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="&lt;b&gt;Cliente Bancario&lt;/b&gt;&lt;br&gt;[Persona]&lt;br&gt;&lt;br&gt;Cliente que usa el sistema bancario para gestionar cuentas y transacciones" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="200" y="300" width="80" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="&lt;b&gt;Sistema Bancario Sofka&lt;/b&gt;&lt;br&gt;[Sistema de Software]&lt;br&gt;&lt;br&gt;Plataforma bancaria basada en microservicios que permite a los clientes gestionar sus cuentas, realizar transacciones y ver estados de cuenta. Construido con arquitectura hexagonal y comunicación orientada a eventos." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1168BD;strokeColor=#0D5EAF;fontColor=#ffffff;fontSize=14;align=center;" parent="1" vertex="1">
+          <mxGeometry x="560" y="250" width="400" height="260" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="&lt;b&gt;Base de Datos MySQL&lt;/b&gt;&lt;br&gt;[Sistema de Base de Datos]&lt;br&gt;&lt;br&gt;Almacena datos de clientes, cuentas e historial de transacciones" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=15;fillColor=#999999;strokeColor=#666666;fontColor=#ffffff;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="1200" y="300" width="200" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="&lt;b&gt;RabbitMQ&lt;/b&gt;&lt;br&gt;[Message Broker]&lt;br&gt;&lt;br&gt;Maneja comunicación asíncrona de eventos entre microservicios" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF6B35;strokeColor=#E85D2C;fontColor=#ffffff;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="660" y="600" width="200" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="Usa [HTTPS/REST]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;fontSize=12;" parent="1" source="3" target="4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="Lee/Escribe [JDBC]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;fontSize=12;" parent="1" source="4" target="5" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="Publica/Consume Eventos [AMQP]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;fontSize=12;" parent="1" source="4" target="6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="C4-Contenedor" id="container">
+    <mxGraphModel dx="1426" dy="849" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1920" pageHeight="1200" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="2" value="Sistema Bancario Sofka - Diagrama de Contenedor C4" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;fontSize=24;fontStyle=1" parent="1" vertex="1">
+          <mxGeometry x="660" y="40" width="600" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="3" value="&lt;b&gt;Cliente Bancario&lt;/b&gt;&lt;br&gt;[Persona]" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="120" y="400" width="60" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="4" value="Sistema Bancario Sofka" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#666666;strokeWidth=2;dashed=1;fontSize=16;fontStyle=1;verticalAlign=top;align=left;" parent="1" vertex="1">
+          <mxGeometry x="280" y="140" width="1360" height="820" as="geometry" />
+        </mxCell>
+        <mxCell id="5" value="&lt;b&gt;API Gateway&lt;/b&gt;&lt;br&gt;[Aplicación NestJS]&lt;br&gt;&lt;br&gt;Punto de entrada único. Implementa circuit breaker, enrutamiento, logging y CORS. Arquitectura hexagonal." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1BA1E2;strokeColor=#0E7BB5;fontColor=#ffffff;fontSize=13;align=center;" parent="1" vertex="1">
+          <mxGeometry x="360" y="200" width="280" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="6" value="&lt;b&gt;Microservicio de Cliente&lt;/b&gt;&lt;br&gt;[Aplicación Spring Boot]&lt;br&gt;&lt;br&gt;Gestiona datos de clientes (CRUD). Publica eventos. Puerto 8081. Arquitectura hexagonal." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6BA547;strokeColor=#5A8C3A;fontColor=#ffffff;fontSize=13;align=center;" parent="1" vertex="1">
+          <mxGeometry x="905" y="190" width="280" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="7" value="&lt;b&gt;Microservicio de Cuenta&lt;/b&gt;&lt;br&gt;[Aplicación Spring Boot]&lt;br&gt;&lt;br&gt;Gestiona cuentas, movimientos y reportes. Consume eventos. Patrón Strategy. Puerto 8082." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#6BA547;strokeColor=#5A8C3A;fontColor=#ffffff;fontSize=13;align=center;" parent="1" vertex="1">
+          <mxGeometry x="360" y="700" width="280" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="8" value="&lt;b&gt;Base de Datos MySQL&lt;/b&gt;&lt;br&gt;[Base de Datos Relacional]&lt;br&gt;&lt;br&gt;Tablas: persona, cliente, cuenta, movimiento" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;size=15;fillColor=#999999;strokeColor=#666666;fontColor=#ffffff;fontSize=13;" parent="1" vertex="1">
+          <mxGeometry x="1280" y="500" width="240" height="180" as="geometry" />
+        </mxCell>
+        <mxCell id="9" value="&lt;b&gt;RabbitMQ&lt;/b&gt;&lt;br&gt;[Message Broker]&lt;br&gt;&lt;br&gt;Exchange: customer.events&lt;br&gt;Colas: customer.created, customer.updated, customer.deleted" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FF6B35;strokeColor=#E85D2C;fontColor=#ffffff;fontSize=13;align=center;" parent="1" vertex="1">
+          <mxGeometry x="880" y="560" width="280" height="160" as="geometry" />
+        </mxCell>
+        <mxCell id="10" value="Realiza llamadas API [HTTPS/REST]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;fontSize=11;" parent="1" source="3" target="5" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="11" value="Enruta solicitudes [HTTP/REST]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;fontSize=11;" parent="1" source="5" target="6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="12" value="Enruta solicitudes [HTTP/REST]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;fontSize=11;dashed=1;" parent="1" source="5" target="7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="13" value="Lee/Escribe [JDBC/JPA]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;fontSize=11;" parent="1" source="6" target="8" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="14" value="Lee/Escribe [JDBC/JPA]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;fontSize=11;" parent="1" source="7" target="8" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="15" value="Publica eventos [AMQP]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;fontSize=11;" parent="1" source="6" target="9" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="16" value="Consume eventos [AMQP]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeWidth=2;fontSize=11;" parent="1" source="9" target="7" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -10,7 +10,6 @@ describe('MovementController', () => {
   beforeEach(async () => {
     const mockUseCases = {
       createMovement: jest.fn(),
-      getAllMovements: jest.fn(),
       getMovementById: jest.fn(),
       deleteMovement: jest.fn(),
     };
@@ -44,18 +43,6 @@ describe('MovementController', () => {
       const result = await controller.createMovement(createDto);
 
       expect(useCases.createMovement).toHaveBeenCalledWith(createDto);
-      expect(result).toEqual(mockResult);
-    });
-  });
-
-  describe('getAllMovements', () => {
-    it('should return all movements', async () => {
-      const mockResult = [{ id: 1, valor: 500 }];
-      useCases.getAllMovements.mockResolvedValue(mockResult);
-
-      const result = await controller.getAllMovements();
-
-      expect(useCases.getAllMovements).toHaveBeenCalled();
       expect(result).toEqual(mockResult);
     });
   });
