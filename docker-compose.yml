@@ -62,6 +62,12 @@ services:
         condition: service_healthy
     networks:
       - sofka-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
 
   account-service:
     build:
@@ -83,9 +89,49 @@ services:
       rabbitmq:
         condition: service_healthy
       customer-service:
-        condition: service_started
+        condition: service_healthy
     networks:
       - sofka-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8082/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    container_name: sofka-api-gateway
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      CUSTOMER_SERVICE_URL: http://customer-service:8081
+      ACCOUNT_SERVICE_URL: http://account-service:8082
+      CIRCUIT_BREAKER_FAILURE_THRESHOLD: 5
+      CIRCUIT_BREAKER_SUCCESS_THRESHOLD: 2
+      CIRCUIT_BREAKER_TIMEOUT: 60000
+      CIRCUIT_BREAKER_RESET_TIMEOUT: 30000
+      HTTP_TIMEOUT: 5000
+      HTTP_MAX_REDIRECTS: 5
+      LOG_LEVEL: info
+      CORS_ORIGINS: "*"
+    ports:
+      - "3000:3000"
+    depends_on:
+      customer-service:
+        condition: service_healthy
+      account-service:
+        condition: service_healthy
+    networks:
+      - sofka-network
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://localhost:3000/health', (r) => {process.exit(r.statusCode === 200 ? 0 : 1)})"]
+      interval: 30s
+      timeout: 3s
+      retries: 3
+      start_period: 10s
 
 networks:
   sofka-network:
