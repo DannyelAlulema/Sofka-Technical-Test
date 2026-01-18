@@ -22,5 +22,7 @@ public interface CustomerRepositoryPort {
 
     boolean existsByIdentificacion(String identificacion);
 
+    boolean existsByIdentificacionAndIdNot(String identificacion, Long id);
+
     boolean existsByClienteId(String clienteId);
 }

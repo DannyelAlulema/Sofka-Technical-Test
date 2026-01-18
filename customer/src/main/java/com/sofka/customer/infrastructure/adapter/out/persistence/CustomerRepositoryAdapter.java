@@ -19,7 +19,20 @@ public class CustomerRepositoryAdapter implements CustomerRepositoryPort {
 
     @Override
     public Customer save(Customer customer) {
-        CustomerJpaEntity entity = mapper.toEntity(customer);
+        CustomerJpaEntity entity;
+        
+        if (customer.getCustomerId() != null) {
+            Optional<CustomerJpaEntity> existingEntity = jpaRepository.findById(customer.getCustomerId());
+            if (existingEntity.isPresent()) {
+                entity = mapper.toEntity(customer);
+                entity.getPersona().setId(existingEntity.get().getPersona().getId());
+            } else {
+                entity = mapper.toEntity(customer);
+            }
+        } else {
+            entity = mapper.toEntity(customer);
+        }
+        
         CustomerJpaEntity savedEntity = jpaRepository.save(entity);
         return mapper.toDomain(savedEntity);
     }
@@ -60,6 +73,11 @@ public class CustomerRepositoryAdapter implements CustomerRepositoryPort {
     @Override
     public boolean existsByIdentificacion(String identificacion) {
         return jpaRepository.existsByPersonaIdentificacion(identificacion);
+    }
+
+    @Override
+    public boolean existsByIdentificacionAndIdNot(String identificacion, Long id) {
+        return jpaRepository.existsByPersonaIdentificacionAndIdNot(identificacion, id);
     }
 
     @Override

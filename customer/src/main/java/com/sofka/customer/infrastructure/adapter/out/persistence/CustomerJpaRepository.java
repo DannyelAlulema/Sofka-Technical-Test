@@ -19,6 +19,8 @@ public interface CustomerJpaRepository extends JpaRepository<CustomerJpaEntity, 
 
     boolean existsByPersonaIdentificacion(String identificacion);
 
+    boolean existsByPersonaIdentificacionAndIdNot(String identificacion, Long id);
+
     boolean existsByClienteId(String clienteId);
 
     @Query("SELECT c FROM CustomerJpaEntity c ORDER BY c.persona.nombre ASC")

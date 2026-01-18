@@ -55,7 +55,7 @@ public class CustomerUseCase implements CustomerServicePort {
                 .orElseThrow(() -> new CustomerNotFoundException(id));
 
         if (!existingCustomer.getIdentificacion().equals(customer.getIdentificacion())
-                && customerRepository.existsByIdentificacion(customer.getIdentificacion())) {
+                && customerRepository.existsByIdentificacionAndIdNot(customer.getIdentificacion(), id)) {
             throw new DuplicateIdentificationException(customer.getIdentificacion());
         }
 
@@ -94,7 +94,7 @@ public class CustomerUseCase implements CustomerServicePort {
         }
         if (customer.getIdentificacion() != null) {
             if (!existingCustomer.getIdentificacion().equals(customer.getIdentificacion())
-                    && customerRepository.existsByIdentificacion(customer.getIdentificacion())) {
+                    && customerRepository.existsByIdentificacionAndIdNot(customer.getIdentificacion(), id)) {
                 throw new DuplicateIdentificationException(customer.getIdentificacion());
             }
             existingCustomer.setIdentificacion(customer.getIdentificacion());
