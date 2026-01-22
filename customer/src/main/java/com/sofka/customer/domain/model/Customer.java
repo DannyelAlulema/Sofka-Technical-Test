@@ -1,6 +1,7 @@
 package com.sofka.customer.domain.model;
 
 import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
 import lombok.EqualsAndHashCode;
 import lombok.NoArgsConstructor;
@@ -16,7 +17,8 @@ public class Customer extends Person {
     private Long customerId;
     private String clienteId;
     private String contrasena;
-    private Boolean estado;
+    @Builder.Default
+    private Boolean estado = true;
 
     public boolean isActive() {
         return Boolean.TRUE.equals(estado);

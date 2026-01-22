@@ -27,13 +27,6 @@ public class AccountUseCase implements AccountServicePort {
             throw new IllegalArgumentException("Ya existe una cuenta con el número: " + account.getNumeroCuenta());
         }
 
-        if (account.getEstado() == null) {
-            account.setEstado(true);
-        }
-        if (account.getSaldoActual() == null) {
-            account.setSaldoActual(account.getSaldoInicial());
-        }
-
         Account savedAccount = accountRepository.save(account);
         log.info("Account created successfully: {}", savedAccount.getId());
         return savedAccount;
@@ -111,9 +104,8 @@ public class AccountUseCase implements AccountServicePort {
     public void deleteAccount(Long id) {
         log.info("Deleting account: {}", id);
 
-        if (!accountRepository.findById(id).isPresent()) {
-            throw new AccountNotFoundException(id);
-        }
+        accountRepository.findById(id)
+                .orElseThrow(() -> new AccountNotFoundException(id));
 
         accountRepository.deleteById(id);
         log.info("Account deleted: {}", id);

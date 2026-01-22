@@ -12,7 +12,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
-import java.util.UUID;
 
 @Slf4j
 @Service
@@ -29,14 +28,6 @@ public class CustomerUseCase implements CustomerServicePort {
 
         if (customerRepository.existsByIdentificacion(customer.getIdentificacion())) {
             throw new DuplicateIdentificationException(customer.getIdentificacion());
-        }
-
-        if (customer.getClienteId() == null || customer.getClienteId().isBlank()) {
-            customer.setClienteId(generateClienteId());
-        }
-
-        if (customer.getEstado() == null) {
-            customer.setEstado(true);
         }
 
         Customer savedCustomer = customerRepository.save(customer);
@@ -155,9 +146,5 @@ public class CustomerUseCase implements CustomerServicePort {
         eventPublisher.publishCustomerDeleted(id, customer.getClienteId());
 
         log.info("Customer deleted successfully with ID: {}", id);
-    }
-
-    private String generateClienteId() {
-        return "CLI" + UUID.randomUUID().toString().substring(0, 8).toUpperCase();
     }
 }

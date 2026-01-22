@@ -76,9 +76,8 @@ public class MovementUseCase implements MovementServicePort {
     public void deleteMovement(Long id) {
         log.info("Deleting movement: {}", id);
 
-        if (!movementRepository.findById(id).isPresent()) {
-            throw new MovementNotFoundException(id);
-        }
+        movementRepository.findById(id)
+                .orElseThrow(() -> new MovementNotFoundException(id));
 
         movementRepository.deleteById(id);
         log.info("Movement deleted: {}", id);

@@ -18,7 +18,8 @@ public class Account {
     private AccountType tipoCuenta;
     private BigDecimal saldoInicial;
     private BigDecimal saldoActual;
-    private Boolean estado;
+    @Builder.Default
+    private Boolean estado = true;
     private String clienteId;
 
     public boolean isActive() {
