@@ -13,4 +13,19 @@ public enum MovementType {
     public String getDisplayName() {
         return displayName;
     }
+
+    public static MovementType fromString(String value) {
+        if (value == null || value.isBlank()) {
+            throw new IllegalArgumentException("El tipo de movimiento es obligatorio");
+        }
+        String normalized = value.toUpperCase()
+                .replace("Ó", "O")
+                .replace("É", "E");
+        for (MovementType type : values()) {
+            if (type.name().equals(normalized) || normalized.contains(type.name())) {
+                return type;
+            }
+        }
+        throw new IllegalArgumentException("Tipo de movimiento inválido: " + value);
+    }
 }

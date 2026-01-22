@@ -26,11 +26,6 @@ public interface MovementMapper {
 
     @Named("stringToMovementType")
     default MovementType stringToMovementType(String tipo) {
-        if (tipo == null)
-            return null;
-        if (tipo.toUpperCase().contains("DEPOSITO") || tipo.toUpperCase().contains("DEPÓSITO")) {
-            return MovementType.DEPOSITO;
-        }
-        return MovementType.RETIRO;
+        return tipo == null ? null : MovementType.fromString(tipo);
     }
 }

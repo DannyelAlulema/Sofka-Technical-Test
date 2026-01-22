@@ -39,7 +39,7 @@ public class MovementController {
     public ResponseEntity<MovementResponse> registerMovement(
             @Valid @RequestBody CreateMovementCommand command) {
 
-        MovementType tipo = parseMovementType(command.getTipoMovimiento());
+        MovementType tipo = MovementType.fromString(command.getTipoMovimiento());
 
         Movement movement = movementService.registerMovement(
                 command.getNumeroCuenta(),
@@ -83,19 +83,5 @@ public class MovementController {
             @Parameter(description = "ID del movimiento") @PathVariable Long id) {
         movementService.deleteMovement(id);
         return ResponseEntity.noContent().build();
-    }
-
-    private MovementType parseMovementType(String tipo) {
-        if (tipo == null) {
-            throw new IllegalArgumentException("El tipo de movimiento es obligatorio");
-        }
-        String upperTipo = tipo.toUpperCase();
-        if (upperTipo.contains("DEPOSITO") || upperTipo.contains("DEPÓSITO")) {
-            return MovementType.DEPOSITO;
-        }
-        if (upperTipo.contains("RETIRO")) {
-            return MovementType.RETIRO;
-        }
-        throw new IllegalArgumentException("Tipo de movimiento inválido: " + tipo);
     }
 }

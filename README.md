@@ -11,7 +11,7 @@
 ![RabbitMQ](https://img.shields.io/badge/RabbitMQ-3.12-FF6600?style=for-the-badge&logo=rabbitmq)
 
 **Autor:** Dannyel Alulema  
-**Fecha:** Enero 2025  
+**Fecha:** Enero 2026  
 **Nivel:** Senior  
 
 </div>
@@ -698,6 +698,6 @@ Este proyecto fue desarrollado como prueba técnica para Sofka Technologies.
 
 **Desarrollado con ❤️ por Dannyel Alulema**
 
-*Enero 2025*
+*Enero 2026*
 
 </div>

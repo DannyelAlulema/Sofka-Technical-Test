@@ -561,7 +561,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{account_base_url}}/reportes?clienteId=CLI001&fechaInicio=2025-01-01&fechaFin=2025-12-31",
+                  "raw": "{{account_base_url}}/reportes?clienteId=CLI001&fechaInicio=2026-01-01&fechaFin=2026-12-31",
                   "host": [
                     "{{account_base_url}}"
                   ],
@@ -575,11 +575,11 @@
                     },
                     {
                       "key": "fechaInicio",
-                      "value": "2025-01-01"
+                      "value": "2026-01-01"
                     },
                     {
                       "key": "fechaFin",
-                      "value": "2025-12-31"
+                      "value": "2026-12-31"
                     }
                   ]
                 }
@@ -1100,7 +1100,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{gateway_url}}/api/reportes?clienteId=1&fechaInicio=2025-01-01&fechaFin=2025-12-31",
+                  "raw": "{{gateway_url}}/api/reportes?clienteId=1&fechaInicio=2026-01-01&fechaFin=2026-12-31",
                   "host": [
                     "{{gateway_url}}"
                   ],
@@ -1115,11 +1115,11 @@
                     },
                     {
                       "key": "fechaInicio",
-                      "value": "2025-01-01"
+                      "value": "2026-01-01"
                     },
                     {
                       "key": "fechaFin",
-                      "value": "2025-12-31"
+                      "value": "2026-12-31"
                     }
                   ]
                 },
@@ -1133,7 +1133,7 @@
                 "method": "GET",
                 "header": [],
                 "url": {
-                  "raw": "{{gateway_url}}/api/reportes?clienteId=2&fechaInicio=2025-01-01&fechaFin=2025-12-31",
+                  "raw": "{{gateway_url}}/api/reportes?clienteId=2&fechaInicio=2026-01-01&fechaFin=2026-12-31",
                   "host": [
                     "{{gateway_url}}"
                   ],
@@ -1148,11 +1148,11 @@
                     },
                     {
                       "key": "fechaInicio",
-                      "value": "2025-01-01"
+                      "value": "2026-01-01"
                     },
                     {
                       "key": "fechaFin",
-                      "value": "2025-12-31"
+                      "value": "2026-12-31"
                     }
                   ]
                 },
